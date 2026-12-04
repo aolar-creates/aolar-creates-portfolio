@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Original exported artifact, kept read-only as the design reference.
+    "reference/**",
   ]),
 ]);
 
