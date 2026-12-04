@@ -12,7 +12,7 @@ The site was migrated from an exported single-file Claude artifact (kept read-on
 - npm
 - Deployed on Vercel
 
-There are no runtime dependencies besides `next`, `react` and `react-dom`.
+Runtime dependencies: `next`, `react`, `react-dom` and `@vercel/analytics`.
 
 ## Features
 
@@ -24,7 +24,7 @@ There are no runtime dependencies besides `next`, `react` and `react-dom`.
 - **Light and dark theme** with the circular view-transition reveal, no flash on load (theme is applied before the first paint).
 - **Respects `prefers-reduced-motion`**: animations are disabled or show their final state.
 - **SEO**: per-page titles and descriptions, canonical URLs and `hreflang` alternates, Open Graph / Twitter image, `sitemap.xml`, `robots.txt`, a styled 404 page. Content is server-rendered HTML.
-- **Vercel Web Analytics** script, loaded only in production deployments on Vercel.
+- **Vercel Web Analytics** via `@vercel/analytics` (`<Analytics />` in `src/app/[lang]/layout.tsx`), rendered only in production deployments on Vercel (`VERCEL_ENV=production`).
 
 ## Requirements
 
@@ -163,6 +163,7 @@ All 10 pages (home and four case studies × two languages) are pre-rendered as s
 1. Push the repository to GitHub (or GitLab / Bitbucket).
 2. In Vercel, **Add New → Project**, import the repository. The framework preset is detected as Next.js; keep the default build command (`next build`) and output settings.
 3. Add `NEXT_PUBLIC_SITE_URL` (your production domain) under **Settings → Environment Variables**.
-4. Deploy. Optionally connect a custom domain and enable **Web Analytics** in the project (the analytics script is already included for production deployments).
+4. In the project, open **Analytics** and click **Enable** (Web Analytics). Without this, the analytics script is not served and no data is collected.
+5. Deploy. Optionally connect a custom domain.
 
 The repository does not contain any Vercel-specific configuration files; none are required.

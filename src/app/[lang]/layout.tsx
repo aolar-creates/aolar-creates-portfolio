@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { notFound } from "next/navigation";
 import { person } from "@/content/site";
 import { InlineScript } from "@/components/ui/inline-script";
@@ -67,7 +67,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <body>
         {children}
         <LangSwitchRestore />
-        {process.env.VERCEL_ENV === "production" && <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />}
+        {/* Vercel Web Analytics: only on production deployments (the script is served by Vercel). */}
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );
