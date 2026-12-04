@@ -1,0 +1,12 @@
+/* Migration-only CSS for the AI case landing (src/components/ai-landing). Original rules stay in the numbered files above. */
+
+/* Phone-width fixes. In 12-ai-landing.css, later unconditional overrides
+   (`.x-yr { grid-template-columns: 1fr 1fr 1.25fr !important }`, `.xe4-row { grid-template-columns: … 200px … 200px }`)
+   beat the original single-column mobile rules, so the timeline years and the economics rows overflow
+   phone viewports (the original page scrolls horizontally: scrollWidth 619px at 375/390px).
+   The original renders without overflow from 640px up, so the fix is limited to narrower viewports
+   and 768px+ stays identical to the original. */
+@media (max-width: 639px) {
+  .x-yr { grid-template-columns: 1fr !important; }
+  .xe4-row { grid-template-columns: 1fr; }
+}

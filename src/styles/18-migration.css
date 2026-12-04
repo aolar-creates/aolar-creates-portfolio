@@ -1,0 +1,18 @@
+/*
+  Rules added during the migration to Next.js (not part of the original stylesheet).
+  Keep this file last: it adapts markup that React renders differently.
+*/
+
+/* Theme toggle renders both icons; the active theme decides which one is shown. */
+.themebtn .i-sun { display: none; }
+[data-theme="dark"] .themebtn .i-sun { display: block; }
+[data-theme="dark"] .themebtn .i-moon { display: none; }
+
+/* Without JavaScript, revealed blocks must stay visible. */
+@media (scripting: none) { .reveal { opacity: 1; transform: none; } }
+
+/*
+  next/image writes width/height attributes; without Tailwind preflight they would
+  fix the rendered height. Zero specificity, so every original rule still wins.
+*/
+:where(img[width][height]) { height: auto; }

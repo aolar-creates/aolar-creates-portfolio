@@ -1,0 +1,229 @@
+/* Ported from reference/assets/styles.css lines 8592-8905. */
+/* ================= PHONE HOME VARIANTS (.al.alv1–pv10) ================= */
+
+/* общее: голубая подложка вместо фиолетовой */
+.al.alv .al-mesh { animation: none; filter: none; }
+.al.alv .al-mesh i:nth-child(2) { background: #8EC2FF; } .al.alv .al-mesh i:nth-child(4) { background: #A8E4F5; }
+.al.alv .al-home { padding-top: 22px; gap: 14px; }
+.al.alv .al-chk .al-tk { padding: 11px 4px; }
+.pv-sec { margin-top: 6px; font-size: 13px; font-weight: 600; color: #8E8E93; text-transform: uppercase; letter-spacing: .04em; }
+
+/* 1 профиль */
+.pv-prof { display: flex; align-items: center; gap: 16px; }
+.pv-prof h3 { font-size: 28px !important; line-height: 32px !important; }
+.pv-prof small { display: block; margin-top: 4px; font-size: 14px; color: #8E8E93; }
+.pv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pv-stats a { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border-radius: 18px; background: #F2F4F8; transition: transform .2s; }
+.pv-stats a:active { transform: scale(.96); }
+.pv-stats b { font-size: 26px; font-weight: 700; letter-spacing: -.04em; color: #0A5BD8; }
+.pv-stats small { font-size: 11.5px; line-height: 14px; color: #6B6B73; }
+
+/* 2 чат */
+.pv-chat { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+.pv-day { align-self: center; font-size: 12px; font-weight: 600; color: #8E8E93; }
+.pv-msg { display: flex; align-items: flex-end; gap: 8px; }
+.pv-av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #3F6FD8, #6FA8F5); color: #fff; font-size: 13px; font-weight: 700; }
+.pv-bb { display: flex; flex-direction: column; gap: 4px; }
+.pv-bb p { margin: 0; align-self: flex-start; max-width: 290px; padding: 10px 14px; border-radius: 20px 20px 20px 6px; background: #F0F2F6; font-size: 16px; line-height: 22px; opacity: 0; animation: pvIn .45s cubic-bezier(.2,.8,.2,1) forwards; }
+.pv-bb p:nth-child(1) { animation-delay: .2s; font-weight: 600; } .pv-bb p:nth-child(2) { animation-delay: .5s; } .pv-bb p:nth-child(3) { animation-delay: .8s; }
+.pv-bb p span { display: block; margin-top: 4px; font-size: 13px; color: #8E8E93; }
+.pv-qr { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-top: 4px; }
+.pv-qr button { padding: 10px 16px; border: 0; border-radius: 20px 20px 6px 20px; background: #fff; box-shadow: inset 0 0 0 1.5px #0A84FF; color: #0A84FF; font: 500 15px/1.2 inherit; font-family: inherit; cursor: pointer; opacity: 0; animation: pvIn .4s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: var(--d); }
+.pv-qr button:active { background: #0A84FF; color: #fff; }
+@keyframes pvIn { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* 3 плитки вопросов */
+.pv-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.pv-tiles button { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 120px; padding: 14px; border: 0; border-radius: 22px; text-align: left; font-family: inherit; cursor: pointer; transition: transform .2s; }
+.pv-tiles button:active { transform: scale(.96); }
+.pv-tiles em { font-style: normal; font-size: 12px; font-weight: 600; opacity: .55; }
+.pv-tiles b { font-size: 16.5px; line-height: 21px; font-weight: 600; letter-spacing: -.015em; }
+.pv-tiles .c0 { background: #0A0F1E; color: #fff; } .pv-tiles .c1 { background: #DCEAFE; color: #0B2A5C; } .pv-tiles .c2 { background: #E3F5EC; color: #0E3D28; }
+.pv-tiles .c3 { background: #FFF1DC; color: #4D3005; } .pv-tiles .c4 { background: #E8F4FB; color: #0B3446; } .pv-tiles .c5 { background: #F1F2F5; color: #22252C; }
+
+/* 4 сторис */
+.pv-stories { display: flex; gap: 12px; margin: 0 -18px; padding: 2px 18px 4px; overflow-x: auto; scrollbar-width: none; }
+.pv-stories::-webkit-scrollbar { display: none; }
+.pv-stories a { flex: none; width: 70px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pv-stories a > span { width: 70px; height: 70px; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, #0A84FF, #64D2FF, #34C759, #0A84FF); display: grid; }
+.pv-stories a > span b { display: grid; place-items: center; border-radius: 50%; border: 3px solid #fff; background: linear-gradient(150deg, var(--g1), var(--g2)); font-size: 17px; font-weight: 700; letter-spacing: -.03em; color: #0B1630; }
+.pv-stories small { font-size: 12px; color: #3A3A3F; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 5 виджеты */
+.al-ttl.sm { font-size: 26px !important; line-height: 30px !important; }
+.pv-wg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pv-wg > * { position: relative; display: flex; flex-direction: column; padding: 16px; border-radius: 24px; background: #fff; min-height: 150px; box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+.pv-wg small { font-size: 12.5px; font-weight: 600; color: #8E8E93; }
+
+/* 6 тёмный */
+
+/* 7 карусель кейсов */
+.pv-car { display: flex; gap: 10px; margin: 2px -18px 0; padding: 0 18px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pv-car::-webkit-scrollbar { display: none; }
+.pv-car a { flex: none; width: 230px; height: 250px; scroll-snap-align: start; display: flex; flex-direction: column; padding: 16px; border-radius: 24px; background: linear-gradient(160deg, var(--g1), var(--g2)); color: #0B1630; }
+.pv-car small { font-size: 12px; font-weight: 600; opacity: .6; }
+.pv-car b { margin-top: auto; font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -.05em; }
+.pv-car span { margin-top: 4px; font-size: 13.5px; line-height: 17px; opacity: .75; }
+.pv-car em { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(11,22,48,.12); font-style: normal; font-size: 15px; font-weight: 600; }
+.pv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pv-chips button { padding: 9px 14px; border: 0; border-radius: 999px; background: #F0F2F6; font: 500 14.5px/1.2 inherit; font-family: inherit; color: #1C1C1E; cursor: pointer; }
+.pv-chips button:active { background: #0A84FF; color: #fff; }
+
+/* 8 кольцо */
+.pv-ring { position: relative; align-self: center; width: 150px; height: 150px; margin-top: 4px; }
+.pv-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.pv-ring circle { fill: none; stroke: rgba(60,60,67,.1); stroke-width: 10; }
+.pv-ring circle.v { stroke: #0A84FF; stroke-linecap: round; transition: stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1); }
+.pv-ring div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.pv-ring b { font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -.04em; } .pv-ring span { font-size: 13px; color: #8E8E93; }
+.pv-rt { text-align: center; } .pv-rt h3 { font-size: 28px !important; line-height: 32px !important; } .pv-rt .al-lead { margin-top: 4px; }
+
+/* 9 визитка */
+.pv-card { position: relative; display: flex; flex-direction: column; padding: 18px; border-radius: 26px; color: #fff; background: radial-gradient(80% 70% at 100% 0%, rgba(169,204,247,.55), transparent 70%), linear-gradient(150deg, #1E4FB8, #3F7FE0 55%, #6FA8F5); box-shadow: 0 24px 40px -24px rgba(20,70,170,.7); }
+.pv-ct { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+.pv-ct small { font-size: 12.5px; font-weight: 500; opacity: .85; }
+.pv-card > b { font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -.035em; }
+.pv-card > span { font-size: 15px; opacity: .85; }
+.pv-card p { margin: 14px 0 0; font-size: 14px; line-height: 19px; opacity: .92; }
+.pv-card em { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; margin-top: 14px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.16); font-style: normal; font-size: 12.5px; font-weight: 500; }
+.pv-card em i { width: 7px; height: 7px; border-radius: 50%; background: #5CF08E; }
+.pv-act { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pv-act a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 16px; background: #F2F4F8; color: #0A5BD8; font-size: 13px; font-weight: 600; }
+.pv-lk { display: flex; flex-direction: column; border-radius: 18px; background: #F7F8FA; }
+.pv-lk a { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 14px; font-size: 15.5px; font-weight: 500; }
+.pv-lk a + a::before { content: ""; position: absolute; left: 54px; right: 0; top: 0; height: .5px; background: rgba(60,60,67,.14); }
+.pv-lk i { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: #fff; } .pv-lk span { flex: 1; } .pv-lk em { color: #C7C7CC; display: grid; }
+
+/* 10 поиск */
+.pv-big { margin: 18px 0 0 !important; font-size: 46px !important; line-height: 48px !important; font-weight: 700 !important; letter-spacing: -.045em !important; }
+.pv-big span { display: block; } .pv-big em { font-style: normal; background: linear-gradient(90deg, #2A55B0, #4A84D6 60%, #6FA8F5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pv-sub { margin: 0; font-size: 16px; line-height: 22px; color: #6B6B73; }
+.pv-sr { display: flex; flex-direction: column; margin: -2px -4px 0; }
+.pv-sr button { position: relative; display: flex; align-items: center; gap: 12px; padding: 13px 4px; border: 0; background: none; text-align: left; font: 500 16px/1.25 inherit; font-family: inherit; color: #1C1C1E; cursor: pointer; }
+.pv-sr button + button::before { content: ""; position: absolute; left: 36px; right: 4px; top: 0; height: .5px; background: rgba(60,60,67,.14); }
+.pv-sr i { color: #8E8E93; display: grid; } .pv-sr span { flex: 1; } .pv-sr em { color: #C7C7CC; display: grid; }
+.pv-sr button:hover span { color: #0A84FF; }
+
+/* ---- монохром для всех вариантов телефона ---- */
+.al.alv { --ink: #1C1C1E; --g1s: #F2F2F4; --g2s: #E8E8EB; }
+.al.alv .al-mesh { display: none; }
+.al.alv .al-prog i { background: var(--ink); }
+.al.alv .al-tk.done .al-cbx { background: var(--ink); }
+.al.alv .al-chk .al-tk:hover b { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.al.alv .al-ttl em { background: none !important; color: inherit !important; -webkit-text-fill-color: currentColor; }
+/* 1 */
+/* 2 */
+/* 3 */
+/* 4 */
+/* 5 */
+/* 6 */
+/* 7 */
+/* 8 */
+/* 9 */
+/* 10 */
+
+/* тёмный вариант — «Алина!» светло-серым */
+/* тёмный вариант — чат */
+/* телефон на главной поменьше */
+.phone-tile .al-vp { width: 250px; height: 541px; border-radius: 42px; clip-path: inset(0 round 42px); }
+.phone-tile .al { transform: scale(.641); }
+.phone-tile .al-bz { border-radius: 49px; } .phone-tile .al-dev { border-radius: 52px; }
+.phone-tile .al-dev::before { top: 104px; height: 146px; } .phone-tile .al-dev::after { top: 155px; height: 72px; }
+/* светлый нейтральный фон под телефоном (без фиолетового) */
+.phone-tile:has(.al-dev) { background: radial-gradient(60% 45% at 50% 42%, #FFFFFF 0%, rgba(255,255,255,0) 72%), linear-gradient(165deg, #F2F2F4 0%, #E9E9EC 100%) !important; }
+.phone-tile:has(.al-dev)::after { opacity: .12; }
+.phone-tile:has(.al-dev) .al-dev { box-shadow: inset 0 0 0 .5px rgba(255,255,255,.7), inset 0 0 1px 1px rgba(0,0,0,.35), 0 28px 50px -24px rgba(20,20,30,.45), 0 50px 90px -50px rgba(20,20,30,.4); }
+[data-theme="dark"] .phone-tile:has(.al-dev) { background: radial-gradient(60% 45% at 50% 42%, rgba(255,255,255,.06), transparent 72%), #18181B !important; }
+/* фон под телефоном — белый, как у остальных плиток */
+.phone-tile:has(.al-dev) { background: #FFFFFF !important; }
+.phone-tile:has(.al-dev)::after { display: none; }
+/* выбран светлый интерфейс телефона на цветном фоне */
+.al.alv11 .al-ttl em { color: #A1A1A6 !important; -webkit-text-fill-color: #A1A1A6; }
+.phone-tile:has(.al-dev) { background: radial-gradient(55% 45% at 30% 20%, rgba(255,214,150,.75), transparent 70%), radial-gradient(60% 50% at 85% 90%, rgba(255,92,72,.55), transparent 72%), linear-gradient(160deg, #FFB35C 0%, #FF8A4C 50%, #FF6A45 100%) !important; }
+.phone-tile:has(.al-dev)::after { display: block; opacity: .18; }
+.phone-tile:has(.al-dev) .al-dev { box-shadow: inset 0 0 0 .5px rgba(255,255,255,.7), inset 0 0 1px 1px rgba(0,0,0,.25), 0 30px 50px -22px rgba(120,40,10,.55), 0 60px 90px -50px rgba(120,40,10,.45); }
+[data-theme="dark"] .phone-tile:has(.al-dev) { background: radial-gradient(55% 45% at 30% 20%, rgba(255,190,120,.35), transparent 70%), linear-gradient(160deg, #B8541F 0%, #8E3A1A 100%) !important; }
+.al.alv11 .al-back { color: #1C1C1E; } .al.alv11 .al-mini { background: #1C1C1E !important; box-shadow: none !important; }
+.al.alv11 .al-pf { background: #F2F2F4; color: #1C1C1E; }
+/* приглушённый тёплый фон под телефоном */
+.phone-tile:has(.al-dev) { background: radial-gradient(60% 50% at 50% 40%, rgba(255,255,255,.55), transparent 72%), linear-gradient(160deg, #F6E3D4 0%, #F1D3BE 55%, #EBC6AE 100%) !important; }
+.phone-tile:has(.al-dev)::after { opacity: .1; }
+.phone-tile:has(.al-dev) .al-dev { box-shadow: inset 0 0 0 .5px rgba(255,255,255,.7), inset 0 0 1px 1px rgba(0,0,0,.25), 0 28px 50px -24px rgba(90,50,30,.4), 0 50px 90px -50px rgba(90,50,30,.35); }
+[data-theme="dark"] .phone-tile:has(.al-dev) { background: linear-gradient(160deg, #3A2E27 0%, #2B231E 100%) !important; }
+/* выбран фон «шалфей → масло» */
+.phone-tile:has(.al-dev) { background: radial-gradient(60% 50% at 50% 40%, rgba(255,255,255,.5), transparent 72%), linear-gradient(150deg, #D9E6D2 0%, #F2E7C3 100%) !important; }
+.phone-tile:has(.al-dev) .al-dev { box-shadow: inset 0 0 0 .5px rgba(255,255,255,.7), inset 0 0 1px 1px rgba(0,0,0,.25), 0 28px 50px -24px rgba(60,70,40,.4), 0 50px 90px -50px rgba(60,70,40,.35); }
+[data-theme="dark"] .phone-tile:has(.al-dev) { background: linear-gradient(150deg, #2A3127 0%, #36321F 100%) !important; }
+/* светлый экран — мягкое свечение в тонах фона (шалфей / масло) */
+.al.alv11 { background: #FBFAF5; }
+.al.alv11 .al-mesh { display: block; animation: none; filter: none; }
+.al.alv11 .al-mesh i { opacity: .7; }
+.al.alv11 .al-mesh i:nth-child(1) { background: #F3E3A8; } .al.alv11 .al-mesh i:nth-child(2) { background: #BFD9B2; }
+.al.alv11 .al-mesh i:nth-child(3) { background: #DDEBCF; } .al.alv11 .al-mesh i:nth-child(4) { background: #F6DCC4; opacity: .5; }
+.al.alv11 .al-in { background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.06), 0 8px 22px -14px rgba(60,70,40,.3); }
+.al.alv11 .al-prog > div { background: rgba(60,70,40,.1); }
+.al.alv11 .al-mesh { height: 460px; }
+.al.alv11 .al-mesh i { opacity: 1; filter: blur(48px); }
+.al.alv11 .al-mesh i:nth-child(1) { background: #EFD88C; } .al.alv11 .al-mesh i:nth-child(2) { background: #A9CD98; }
+.al.alv11 .al-mesh i:nth-child(3) { background: #CFE3BA; } .al.alv11 .al-mesh i:nth-child(4) { background: #F2CFAE; opacity: .7; }
+.al.alv11 .al-mesh { display: none !important; }
+.phone-tile .al-vp::after { background: none !important; }
+
+/* ===== 6 новых дизайнов светлого экрана (alv12–alv17) ===== */
+
+/* 12 карточки */
+.pv-cards { display: flex; flex-direction: column; gap: 8px; }
+.pv-cards .al-tk { padding: 14px 14px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.06), 0 6px 16px -12px rgba(40,40,30,.25); }
+.pv-cards .al-tk.done { background: #F3F2EC; box-shadow: none; }
+
+/* 13 нумерация */
+.pv-two { margin: 14px 0 0 !important; font-size: 44px !important; line-height: 46px !important; font-weight: 700; letter-spacing: -.045em; }
+.pv-two span { display: block; } .pv-two em { font-style: normal; color: #A1A1A6; }
+.pv-num { display: flex; flex-direction: column; margin-top: 8px; border-top: 1.5px solid #1C1C1E; }
+.pv-num .al-tk { gap: 16px; padding: 15px 0; border-bottom: 1px solid rgba(28,28,30,.1); }
+.pv-num .al-tk > i { font: 500 13px/1 "JetBrains Mono", monospace; font-style: normal; color: #8E8E93; width: 22px; }
+.pv-num .al-tk.done b { color: #A1A1A6; }
+.pv-cnt { align-self: flex-end; font: 500 13px "JetBrains Mono", monospace; color: #8E8E93; }
+
+/* 14 плитки */
+.pv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.pv-grid .al-tk { position: relative; flex-direction: column; align-items: flex-start; gap: 22px; padding: 16px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.06); min-height: 132px; }
+.pv-grid .al-tk > i { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #F3F2EC; color: #1C1C1E; flex: none; }
+.pv-grid .al-tk span { flex: 1; } .pv-grid .al-tk b { font-size: 15px; line-height: 19px; } .pv-grid .al-tk small { font-size: 12px; }
+.pv-grid .al-cbx { position: absolute; right: 14px; top: 14px; }
+
+/* 15 степпер */
+.pv-step { position: relative; display: flex; flex-direction: column; margin-top: 6px; }
+.pv-step .al-tk { position: relative; gap: 16px; padding: 12px 0; }
+.pv-step .al-tk > i { position: relative; z-index: 1; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; font: 600 13px/1 inherit; font-style: normal; background: #fff; color: #8E8E93; box-shadow: inset 0 0 0 1.5px #D9D9DE; }
+.pv-step .al-tk:not(:last-child)::after { content: ""; position: absolute; left: 14.5px; top: 42px; bottom: -12px; width: 1.5px; background: #E2E2E6; }
+.pv-step .al-tk.cur > i { background: #1C1C1E; color: #fff; box-shadow: none; }
+.pv-step .al-tk.done > i { background: #1C1C1E; box-shadow: none; } .pv-step .al-tk.done > i::after { content: ""; width: 5px; height: 10px; margin-top: -3px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.pv-step .al-tk.cur { padding: 14px 14px 14px 0; } .pv-step .al-tk.cur b { font-weight: 600; }
+
+/* 16 шалфей — один акцентный цвет */
+.pv-sage { display: flex; flex-direction: column; gap: 2px; }
+.pv-sage .al-tk { gap: 14px; padding: 10px 0; }
+.pv-sage .al-tk > i { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; flex: none; color: #2E3A28; }
+.pv-sage .c0 { background: #DCE7D3; } .pv-sage .c1 { background: #F2E7C3; } .pv-sage .c2 { background: #F3DCCB; } .pv-sage .c3 { background: #E6E9DA; } .pv-sage .c4 { background: #EFE3D2; }
+
+/* 17 сообщение + пилюли */
+.pv-hd { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.pv-hd .pv-av { position: relative; width: 48px; height: 48px; font-size: 16px; background: #1C1C1E; }
+.pv-hd .pv-av i { position: absolute; right: 0; bottom: 0; width: 13px; height: 13px; border-radius: 50%; background: #34C759; box-shadow: 0 0 0 2.5px #FBFAF5; }
+.pv-hd b { display: block; font-size: 16px; } .pv-hd small { font-size: 13px; color: #8E8E93; }
+.pv-say { align-self: flex-start; max-width: 300px; padding: 14px 16px; border-radius: 6px 22px 22px 22px; background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.06); font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.02em; }
+.pv-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pv-pills .al-tk { gap: 10px; padding: 10px 16px 10px 10px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.08); }
+.pv-pills .al-tk b { font-size: 15px; } .pv-pills .al-tk.done { background: #1C1C1E; color: #fff; } .pv-pills .al-tk.done b { color: #fff; text-decoration: none; }
+.pv-pills .al-tk.done .al-cbx { background: #fff; } .pv-pills .al-tk.done .al-cbx::after { border-color: #1C1C1E; }
+/* экран телефона — чистый белый (без кремового) */
+.al.alv11 { background: #FFFFFF; }
+.pv-cards .al-tk.done { background: #F5F5F7; }
+.pv-grid .al-tk { background: #F5F5F7; box-shadow: none; } .pv-grid .al-tk > i { background: #fff; }
+.pv-say { background: #F5F5F7; box-shadow: none; }
+.pv-hd .pv-av i { box-shadow: 0 0 0 2.5px #fff; }
+.al.alv11 .al-in { background: #F5F5F7; box-shadow: none; }
+/* карточка кейса в чате светлого экрана — нейтральная, без голубого */
+.al.alv11 .al-case { background: #F5F5F7 !important; box-shadow: none; }
+.al.alv11 .al-case::after { display: none; }

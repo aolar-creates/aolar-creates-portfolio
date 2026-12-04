@@ -1,0 +1,49 @@
+/* Ported from reference/assets/styles.css lines 499-565. */
+/* ================= TABLET ================= */
+@media (max-width: 1100px) {
+  .bento {
+    grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-auto-rows: minmax(190px, auto);
+    grid-template-areas: "intro intro" "phone metric" "phone metric" "phone now" "how feat" "how links";
+  }
+  .intro { min-height: 280px; } .phone-tile { min-height: 680px; } .feat { min-height: 200px; }
+  .intro h1 { margin-top: 32px; }
+  .whead, .ahead { flex-direction: column; align-items: flex-start; } .whead p { text-align: left; }
+  .scard { grid-template-columns: 1fr 1fr; } .stxt { padding: 28px; }
+  .agrid { grid-template-columns: 1fr; }
+  .cbox { grid-template-columns: 1fr; padding: 40px; }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 680px) {
+  :root { --gap: 12px; --radius: 18px; }
+  .bento { padding: 10px; grid-template-columns: 1fr 1fr; grid-auto-rows: auto;
+    grid-template-areas: "intro intro" "phone phone" "metric metric" "now now" "how how" "feat feat" "links links"; }
+  .t { padding: 20px; } .intro { min-height: 0; }
+  .t.phone-tile { min-height: 0; padding: 18px 10px; }
+  .clock, .metric { min-height: 150px; } .now { min-height: 130px; } .feat { min-height: 200px; }
+  .links a:first-of-type { margin-top: 10px; }
+  .work, .about, .contact { padding: 48px 10px 0; }
+  .stack { gap: 14px; padding-bottom: 0; }
+  .scard { position: relative; top: auto; height: auto; min-height: 0; grid-template-columns: 1fr; grid-template-rows: 260px auto; border-radius: 20px; }
+
+  .scover { grid-row: 1; margin: 8px 8px 0; border-radius: 14px; padding: 22px; }
+  .scover .type b { font-size: 72px; }
+
+  .stxt { padding: 20px 20px 22px; }
+  .scard h3 { margin: 16px 0 10px; font-size: 26px; }
+  .scard p { font-size: 15px; margin-bottom: 14px; }
+  .exp { padding: 4px 20px; } .exp li { grid-template-columns: 1fr auto; } .exp li span { grid-column: 1; grid-row: 2; margin-top: -10px; }
+  .exp li em { grid-column: 2; grid-row: 1; }
+  .quote { padding: 24px; }
+  .cbox { padding: 28px 22px; border-radius: 22px; }
+  .contact { padding-bottom: 10px; }
+  .footer { padding: 16px 20px 24px; flex-direction: column; gap: 6px; }
+  .case { padding: 10px 10px 0; }
+  .res { grid-template-columns: 1fr 1fr; }
+  .rstats { grid-template-columns: 1fr 1fr; } .footnotes { columns: 1; }
+  .users { grid-template-columns: 1fr; } .integ { grid-template-columns: 1fr 1fr; }
+  .tline { grid-template-columns: 1fr; gap: 18px; padding-left: 26px; } .tline::before { left: 6px; top: 6px; bottom: 6px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 15%, transparent)); }
+  .tline li { padding-top: 0; } .tline li::before { left: -26px; top: 2px; }
+  .show { padding: 40px 4px; } .show.phones .mf { width: 31%; } .show.phones .mf:nth-child(2) { transform: translateY(-10px); }
+  .mf.phone .mframe { border-width: 4px; border-radius: 20px; } .misland { height: 10px; top: 5px; } .show.split .mf.phone { position: relative; right: auto; bottom: auto; width: 46%; margin: -60px 0 0 auto; }
+}

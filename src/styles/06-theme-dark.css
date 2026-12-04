@@ -1,0 +1,38 @@
+/* Ported from reference/assets/styles.css lines 566-613. */
+/* ================= DARK THEME ================= */
+html[data-theme="dark"] { --bg: #0F1013; --tile: #1A1B20; --text: #F2F2F5; --muted: #8C8D97; --soft: #26272D; --line: #2A2B31; color-scheme: dark; }
+[data-theme="dark"] .themebtn:hover, [data-theme="dark"] .btn:hover { background: #31323A; }
+[data-theme="dark"] .lang button[aria-pressed="true"] { background: #34353D; color: #fff; box-shadow: none; }
+[data-theme="dark"] .intro p { color: #B4B5BE; }
+[data-theme="dark"] .btn.dark, [data-theme="dark"] .btn.light { background: #F2F2F5; color: #121214; }
+[data-theme="dark"] .btn.dark:hover, [data-theme="dark"] .btn.light:hover { background: var(--grad-diag); color: #fff; }
+[data-theme="dark"] .phone-tile { background: #1F2532; }
+/* тёмная тема: плитка главного кейса — градиент, при наведении белая */
+[data-theme="dark"] .feat { background: var(--grad-diag); color: #fff; }
+[data-theme="dark"] .feat .lbl, [data-theme="dark"] .feat .fm { color: rgba(255,255,255,.82); }
+[data-theme="dark"] .feat::before { background: #F2F2F5; }
+[data-theme="dark"] .feat:hover { color: #121214; }
+[data-theme="dark"] .feat:hover .lbl, [data-theme="dark"] .feat:hover .fm { color: #5A5B64 !important; }
+[data-theme="dark"] .feat .lb b, [data-theme="dark"] .feat .more { transition: color .4s; }
+/* тёмная тема: карточка главного кейса — белая */
+[data-theme="dark"] .scard.main { background: #F2F2F5; color: #121214; }
+[data-theme="dark"] .scard.main p { color: #4A4A52; }
+[data-theme="dark"] .scard.main .tags, [data-theme="dark"] .scard.main .stop { color: #74747E; }
+[data-theme="dark"] .scard.main .go { color: #121214; } [data-theme="dark"] .scard.main a.go:hover { color: #3F6FD8; }
+[data-theme="dark"] .scard.main .sel::after { background: #121214; }
+[data-theme="dark"] .scard { box-shadow: 0 -8px 24px rgba(0,0,0,.35); }
+[data-theme="dark"] .scard p, [data-theme="dark"] .exp span, [data-theme="dark"] .dec p { color: #A9AAB3; }
+[data-theme="dark"] .scover.std { background: radial-gradient(60% 50% at 85% 10%, rgba(255,255,255,.18), transparent 70%), linear-gradient(135deg, color-mix(in srgb, var(--g1) 90%, #1C2433) 0%, color-mix(in srgb, var(--g2) 84%, #1C2433) 55%, color-mix(in srgb, var(--g3) 78%, #1C2433) 100%); }
+[data-theme="dark"] .scard:not(.main) .sel { background: linear-gradient(90deg, #4B6FB8 0%, #6C93CF 100%); color: #fff; }
+[data-theme="dark"] .scard:not(.main) .sel::after { background: #fff; }
+[data-theme="dark"] .contact, [data-theme="dark"] .footer { background: #0A0B0D; box-shadow: 0 0 0 100vmax #0A0B0D; }
+[data-theme="dark"] .cbox { background: radial-gradient(60% 90% at 0% 0%, rgba(74,127,224,.35), transparent 60%), radial-gradient(60% 90% at 100% 100%, rgba(140,130,240,.25), transparent 60%), radial-gradient(50% 70% at 70% 10%, rgba(111,168,245,.18), transparent 60%), #14161C; }
+[data-theme="dark"] .cbox p { color: #A9AAB3; }
+[data-theme="dark"] .mail { border-bottom-color: rgba(255,255,255,.25); }
+[data-theme="dark"] .btn.ghost { background: rgba(255,255,255,.08); color: #F2F2F5; } [data-theme="dark"] .btn.ghost:hover { background: rgba(255,255,255,.16); }
+[data-theme="dark"] .res div { background: var(--tile); }
+[data-theme="dark"] .mf figcaption { color: #A9AAB3; }
+[data-theme="dark"] .show { border-color: #2A2B31; }
+[data-theme="dark"] .tline li::before { background: var(--bg); }
+[data-theme="dark"] .integ div { border-color: #2A2C33; }
+[data-theme="dark"] .quote blockquote::before { color: #4A4B53; }

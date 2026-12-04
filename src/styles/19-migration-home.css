@@ -1,0 +1,14 @@
+/* Migration-only CSS for the home page (src/components/sections). Original rules stay in the numbered files above. */
+
+/*
+  The CSS minifier merges the tablet rule `grid-template-rows: auto` + `grid-template-areas`
+  of .bento (05-responsive.css) into a `grid-template` shorthand, which makes all six rows
+  explicit `auto` tracks and drops their `grid-auto-rows: minmax(190px, auto)` sizing.
+  Restore the original track sizing.
+*/
+@media (max-width: 1100px) {
+  .bento { grid-template-rows: auto repeat(5, minmax(190px, auto)); }
+}
+@media (max-width: 680px) {
+  .bento { grid-template-rows: auto; }
+}

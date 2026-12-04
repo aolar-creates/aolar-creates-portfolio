@@ -1,0 +1,17 @@
+/* Migration-only CSS for the long-read case pages (src/components/case). Original rules stay in the numbered files above. */
+
+/*
+  `html.on-case` became `html:has(#case)`, which raised the specificity of the light-theme
+  TOC rules in 07-case-longread.css above the later `.ctoc.stuck` rules. Restore the original
+  cascade: the stuck table of contents is dark in the light theme.
+*/
+html:has(#case):not([data-theme="dark"]) .case .ctoc.stuck { background: rgba(18,18,20,.92); }
+html:has(#case):not([data-theme="dark"]) .case .ctoc.stuck a:hover { background: rgba(255,255,255,.08); }
+html:has(#case):not([data-theme="dark"]) .case .ctoc.stuck a.on { background: rgba(255,255,255,.14); box-shadow: none; }
+html:has(#case):not([data-theme="dark"]) .case .ctoc.stuck .ctoc-back:hover { background: #EEF1F6; }
+
+/*
+  Requests «start» block: on narrow phones the single grid column grew to the min-content
+  width of the «chaos» illustration and the page scrolled sideways by ~7 px (also in the original).
+*/
+@media (max-width: 900px) { .qa-g { grid-template-columns: minmax(0, 1fr); } }

@@ -1,26 +1,65 @@
-@import "tailwindcss";
+/*
+  Global stylesheet.
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  - Tailwind CSS v4 is loaded WITHOUT preflight: the original design relies on
+    browser default styles (margins of headings, lists, figures, etc.).
+  - The original hand-written CSS lives in src/styles/*.css. The files are
+    sequential chunks of the original stylesheet and MUST stay in this order:
+    the cascade (including `!important`) depends on it. All of them share one
+    cascade layer, so Tailwind utilities written in new code can override them.
+*/
+@layer theme, base, legacy, components, utilities;
 
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "../styles/00-fonts.css";
+@import "../styles/01-base.css" layer(legacy);
+@import "../styles/02-home.css" layer(legacy);
+@import "../styles/03-case-base.css" layer(legacy);
+@import "../styles/04-motion.css" layer(legacy);
+@import "../styles/05-responsive.css" layer(legacy);
+@import "../styles/06-theme-dark.css" layer(legacy);
+@import "../styles/07-case-longread.css" layer(legacy);
+@import "../styles/08-case-requests.css" layer(legacy);
+@import "../styles/09-case-projects.css" layer(legacy);
+@import "../styles/10-case-ai-legacy.css" layer(legacy);
+@import "../styles/11-phone-app.css" layer(legacy);
+@import "../styles/12-ai-landing.css" layer(legacy);
+@import "../styles/13-case-docs-extras.css" layer(legacy);
+@import "../styles/14-pa-chat.css" layer(legacy);
+@import "../styles/15-misc-covers.css" layer(legacy);
+@import "../styles/16-phone-variants.css" layer(legacy);
+@import "../styles/17-ai-landing-extras.css" layer(legacy);
+@import "../styles/18-migration.css" layer(legacy);
+@import "../styles/19-migration-home.css" layer(legacy);
+@import "../styles/20-migration-case.css" layer(legacy);
+@import "../styles/21-migration-ai-landing.css" layer(legacy);
+@import "../styles/22-migration-pa-chat.css" layer(legacy);
+
+/* Dark theme is driven by html[data-theme="dark"] (the `.dark` class is used by components). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+  Design tokens. Source values are the CSS variables declared in
+  src/styles/01-base.css (light) and src/styles/06-theme-dark.css (dark);
+  they are exposed to Tailwind here so utilities follow the active theme.
+*/
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  --color-bg: var(--bg);
+  --color-tile: var(--tile);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-blue: var(--blue);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-green: var(--green);
+  --radius-tile: var(--radius);
+  --spacing-gap: var(--gap);
+  --font-sans: var(--sans);
+  --font-head: var(--head);
+  --font-serif: var(--serif);
+  --ease-portfolio: var(--ease);
 }

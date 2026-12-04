@@ -1,0 +1,9 @@
+/* Ported from reference/assets/styles.css lines 8521-8591. */
+/* ---------- live DocFlow phone (DM) ---------- */
+/* case covers v2 — same composition as the «Обложки кейсов» canvas */
+.scover.cv2 { position: relative; display: block; padding: 0; container-type: inline-size; background: radial-gradient(60% 50% at 85% 10%, rgba(255,255,255,.65), transparent 70%), linear-gradient(135deg, var(--g1) 0%, var(--g2) 55%, var(--g3) 100%); }
+.cv2-m { position: absolute; left: 6%; top: 8%; font: 600 14cqw/.9 var(--head); letter-spacing: -.04em; color: #0E1420; }
+.cv2-web { position: absolute; left: 6%; top: 40%; width: 73.3%; border-radius: 1.4cqw; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(14,20,32,.07), 0 3cqw 6cqw -2.5cqw rgba(14,20,32,.32); } .cv2-web img { display: block; width: 100%; height: auto; object-fit: initial; }
+.cv2-ph { position: absolute; right: 5.3%; top: 47%; width: 22.7%; aspect-ratio: 272 / 588; box-sizing: border-box; padding: .75cqw; border-radius: 3.8cqw; background: #08090B; box-shadow: 0 0 0 .12cqw #2A2C31, 0 0 0 .25cqw #B6BBC2, 0 0 0 .33cqw #6F757D, 0 3cqw 6cqw -2cqw rgba(14,20,32,.45); } .cv2-ph i { position: absolute; z-index: 2; left: 50%; top: 1.5cqw; width: 6.8cqw; height: 1.8cqw; margin-left: -3.4cqw; border-radius: 99px; background: #000; } .cv2-ph img { display: block; width: 100%; height: 100%; border-radius: 3.1cqw; object-fit: cover; object-position: top center; }
+.cv2-two .cv2-ph.a { right: 31%; top: 38.75%; }
+.cv2-nop .cv2-web { width: 88%; }
