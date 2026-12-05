@@ -314,7 +314,7 @@ export const alinaApp: AlinaApp = {
 };
 
 export const phone: PhoneContent = {
-  title: { ru: "Привет! Рада вас видеть", en: "Hi! Glad you’re here" },
+  title: { ru: "Привет!\nРада вас видеть", en: "Hi! Glad you’re here" },
   sub: { ru: "Будем знакомы?", en: "Shall we get to know each other?" },
   doneSub: { ru: "Будем знакомы!", en: "Nice to meet you!" },
   tasks: [

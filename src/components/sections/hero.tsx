@@ -28,7 +28,7 @@ export function Hero({ lang }: { lang: Locale }) {
       .map((w) => w[0])
       .join("")
       .slice(0, 2),
-    title: t(phone.title, lang).replace("\n", " "),
+    title: t(phone.title, lang),
     sub: t(phone.sub, lang),
     doneSub: t(phone.doneSub, lang),
     tasks: phone.tasks.map((task) => ({ title: t(task.title, lang), sub: t(task.sub, lang), href: taskHref(task.link, lang) })),

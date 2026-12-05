@@ -74,6 +74,7 @@ export interface PhoneAppProps {
   lang: Locale;
   /** Initials shown next to the answers. */
   ini: string;
+  /** Phone greeting; "\n" marks a forced line break in the heading. */
   title: string;
   sub: string;
   doneSub: string;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { Clock } from "@/components/ui/clock";
 import { prefersReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import { makeConfetti, matchIntent, typingDelay, type ConfettiPiece } from "@/lib/engines/phone-chat";
@@ -144,7 +144,10 @@ export function PhoneTile(props: PhoneAppProps) {
 
   const nd = done.filter(Boolean).length;
   const all = nd === N;
-  const k = title.lastIndexOf(" ");
+  // Heading: "\n" forces a line break; the last word is the grey accent.
+  const ttlLines = title.split("\n");
+  const ttlLast = ttlLines.pop() ?? "";
+  const k = ttlLast.lastIndexOf(" ");
   const asked = new Set(log.filter((m) => m.kind === "me").map((m) => m.intent));
   const chips = log.length ? questions.filter((x) => !asked.has(x.intent)).slice(0, 4) : [];
   const arrow = <PhoneIcon name="arr" size={14} stroke={2.2} />;
@@ -177,8 +180,14 @@ export function PhoneTile(props: PhoneAppProps) {
                   <div className="al-home">
                     <h3 className="al-ttl one">
                       <span className="w1">
-                        {title.slice(0, k + 1)}
-                        <em>{title.slice(k + 1)}</em>
+                        {ttlLines.map((line) => (
+                          <Fragment key={line}>
+                            {line}
+                            <br />
+                          </Fragment>
+                        ))}
+                        {ttlLast.slice(0, k + 1)}
+                        <em>{ttlLast.slice(k + 1)}</em>
                       </span>
                     </h3>
                     <p className={`al-lead${all ? " fin" : ""}`}>{all ? doneSub : sub}</p>
@@ -221,7 +230,7 @@ export function PhoneTile(props: PhoneAppProps) {
                   </div>
                   <button type="button" className="al-back" data-al-back="" aria-label={labels.back} onClick={back}>
                     <PhoneIcon name="back" size={20} stroke={2.2} />
-                    <span>{title}</span>
+                    <span>{title.replace("\n", " ")}</span>
                   </button>
                   <div className="al-log" ref={logRef}>
                     {log.map((m, i) =>
